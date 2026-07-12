@@ -80,16 +80,13 @@ function getDefaultStorage(): Storage | null {
 }
 
 function persist(storage: Storage, items: CompactOnePageTaskChipUtilityItem[]): void {
-  try {
-    storage.setItem(
-      COMPACT_ONE_PAGE_TASK_CHIP_UTILITY_STORAGE_KEY,
-      JSON.stringify(items),
-    );
-  } catch (error) {
-    // Propagate so callers (load, save, reset) can catch and surface the
-    // failure as lastError instead of silently swallowing quota errors.
-    throw error instanceof Error ? error : new Error("Failed to persist storage.");
-  }
+  // Let `storage.setItem` raise natively so callers (`load`, `save`, `reset`)
+  // can catch quota / serialization errors and surface them as `lastError`
+  // instead of silently swallowing them.
+  storage.setItem(
+    COMPACT_ONE_PAGE_TASK_CHIP_UTILITY_STORAGE_KEY,
+    JSON.stringify(items),
+  );
 }
 
 function isCompactOnePageTaskChipUtilityItem(value: unknown): value is CompactOnePageTaskChipUtilityItem {
