@@ -32,6 +32,12 @@ function AppShellBridge() {
       ...(target.app ?? {}),
       compactOnePageTaskChipUtility: { state, actions, items },
     };
+    return () => {
+      if (target.app) {
+        const { compactOnePageTaskChipUtility: _omit, ...rest } = target.app;
+        target.app = rest;
+      }
+    };
   }, [state, actions, items]);
 
   return null;

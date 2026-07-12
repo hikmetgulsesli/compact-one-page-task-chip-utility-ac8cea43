@@ -33,7 +33,7 @@ type Action =
   | { type: "select"; id: string | null }
   | { type: "open-panel"; panel: CompactOnePageTaskChipUtilityPanelId }
   | { type: "record-error"; message: string | null }
-  | { type: "reset" };
+  | { type: "reset"; items: CompactOnePageTaskChipUtilityItem[] };
 
 interface InternalState {
   items: CompactOnePageTaskChipUtilityItem[];
@@ -68,7 +68,6 @@ function reducer(internal: InternalState, action: Action): InternalState {
       };
     }
     case "set-items": {
-      compactOnePageTaskChipUtilityRepo.save(action.items);
       return {
         items: action.items,
         state: {
@@ -106,13 +105,11 @@ function reducer(internal: InternalState, action: Action): InternalState {
       };
     }
     case "reset": {
-      compactOnePageTaskChipUtilityRepo.clear();
-      const items = compactOnePageTaskChipUtilityRepo.load().items;
       return {
-        items,
+        items: action.items,
         state: {
           ...INITIAL_INTERNAL_STATE.state,
-          itemCount: items.length,
+          itemCount: action.items.length,
           storageStatus: "ready",
           hydrated: true,
         },
@@ -143,8 +140,15 @@ export function CompactOnePageTaskChipUtilityStoreProvider({
 
   useEffect(() => {
     if (internal.state.storageStatus !== "corrupted") return;
-    compactOnePageTaskChipUtilityRepo.save(internal.items, storage);
-  }, [internal.state.storageStatus, internal.items, storage]);
+    try {
+      compactOnePageTaskChipUtilityRepo.save(internal.items, storage);
+    } catch (error) {
+      dispatch({
+        type: "record-error",
+        message: error instanceof Error ? error.message : "Failed to save storage.",
+      });
+    }
+  }, [internal.state.storageStatus, internal.items, storage, dispatch]);
 
   const navigate = useCallback((surface: CompactOnePageTaskChipUtilitySurfaceId) => {
     dispatch({ type: "navigate", surface });
@@ -168,12 +172,35 @@ export function CompactOnePageTaskChipUtilityStoreProvider({
   }, [storage]);
 
   const reset = useCallback(() => {
-    dispatch({ type: "reset" });
-  }, []);
+    try {
+      compactOnePageTaskChipUtilityRepo.clear(storage);
+      const result = compactOnePageTaskChipUtilityRepo.load(storage);
+      dispatch({ type: "reset", items: result.items });
+      if (result.status === "corrupted") {
+        dispatch({ type: "record-error", message: result.error ?? "Failed to reset storage." });
+      } else {
+        dispatch({ type: "record-error", message: null });
+      }
+    } catch (error) {
+      dispatch({
+        type: "record-error",
+        message: error instanceof Error ? error.message : "Failed to reset storage.",
+      });
+    }
+  }, [storage]);
 
   const setItems = useCallback((items: CompactOnePageTaskChipUtilityItem[]) => {
-    dispatch({ type: "set-items", items });
-  }, []);
+    try {
+      compactOnePageTaskChipUtilityRepo.save(items, storage);
+      dispatch({ type: "set-items", items });
+      dispatch({ type: "record-error", message: null });
+    } catch (error) {
+      dispatch({
+        type: "record-error",
+        message: error instanceof Error ? error.message : "Failed to save storage.",
+      });
+    }
+  }, [storage]);
 
   const actions = useMemo<CompactOnePageTaskChipUtilityActions>(
     () => ({ navigate, selectItem, openPanel, recordError, refreshStorage, reset }),

@@ -32,8 +32,16 @@ export const compactOnePageTaskChipUtilityRepo = {
     const raw = storage.getItem(COMPACT_ONE_PAGE_TASK_CHIP_UTILITY_STORAGE_KEY);
     if (raw === null || raw === "") {
       const seeded = cloneCompactOnePageTaskChipUtilityFixture();
-      persist(storage, seeded);
-      return { items: seeded, status: "ready", error: null };
+      try {
+        persist(storage, seeded);
+        return { items: seeded, status: "ready", error: null };
+      } catch (error) {
+        return {
+          items: seeded,
+          status: "corrupted",
+          error: error instanceof Error ? error.message : "Unknown persistence failure.",
+        };
+      }
     }
     try {
       const parsed = JSON.parse(raw) as unknown;
@@ -77,9 +85,10 @@ function persist(storage: Storage, items: CompactOnePageTaskChipUtilityItem[]): 
       COMPACT_ONE_PAGE_TASK_CHIP_UTILITY_STORAGE_KEY,
       JSON.stringify(items),
     );
-  } catch {
-    // Swallow quota errors here; the store surfaces them as lastError so the
-    // shell can show recoverable feedback without crashing the app.
+  } catch (error) {
+    // Propagate so callers (load, save, reset) can catch and surface the
+    // failure as lastError instead of silently swallowing quota errors.
+    throw error instanceof Error ? error : new Error("Failed to persist storage.");
   }
 }
 
