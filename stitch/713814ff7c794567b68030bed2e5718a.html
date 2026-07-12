@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Short Operations - Compact One Page Task Chip Utility</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400;
+        }
+        
+        /* Custom scrollbar for dense data views */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c7c4d8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #777587;
+        }
+    </style>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#0f0069",
+                        "surface-container": "#e7eeff",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#464555",
+                        "surface-dim": "#cfdaf2",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-tertiary-fixed": "#191c1e",
+                        "outline-variant": "#c7c4d8",
+                        "surface-container-low": "#f0f3ff",
+                        "on-secondary-container": "#54647a",
+                        "inverse-surface": "#263143",
+                        "outline": "#777587",
+                        "tertiary": "#46494b",
+                        "secondary": "#505f76",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "surface-container-highest": "#d8e3fb",
+                        "surface-bright": "#f9f9ff",
+                        "surface-container-high": "#dee8ff",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#d3e4fe",
+                        "surface-variant": "#d8e3fb",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#e2dfff",
+                        "tertiary-fixed": "#e0e3e5",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#4d44e3",
+                        "on-tertiary-container": "#dadcde",
+                        "on-primary-container": "#dad7ff",
+                        "tertiary-container": "#5e6163",
+                        "error": "#ba1a1a",
+                        "background": "#f9f9ff",
+                        "secondary-container": "#d0e1fb",
+                        "primary": "#3525cd",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "inverse-primary": "#c3c0ff",
+                        "on-secondary-fixed": "#0b1c30",
+                        "inverse-on-surface": "#ecf1ff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-background": "#111c2d",
+                        "surface": "#f9f9ff",
+                        "on-surface": "#111c2d",
+                        "primary-container": "#4f46e5",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#3323cc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "12px",
+                        "container_padding": "16px",
+                        "unit": "4px",
+                        "chip_gap": "8px",
+                        "sidebar_width": "220px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter", "sans-serif"],
+                        "body-sm": ["Inter", "sans-serif"],
+                        "label-sm": ["Inter", "sans-serif"],
+                        "headline-sm": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased overflow-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar (Shared Component Execution) -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-[56px] bg-surface border-b border-outline-variant flat no shadows transition-colors">
+<!-- Search Bar: on_left -->
+<div class="flex items-center gap-4 flex-1">
+<div class="flex items-center gap-2">
+<!-- Mobile Menu Trigger -->
+<button class="md:hidden p-1 text-on-surface-variant hover:bg-surface-container-low rounded transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<!-- Brand Logo -->
+<span class="font-headline-sm text-headline-sm font-bold text-primary">TaskFlow</span>
+</div>
+<!-- Global Search -->
+<div class="hidden md:flex items-center ml-4 relative w-64 group">
+<span class="material-symbols-outlined absolute left-2 text-outline-variant group-focus-within:text-primary text-[18px]">search</span>
+<input class="w-full h-8 pl-8 pr-3 bg-surface-container-lowest border border-outline rounded focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none font-body-sm text-body-sm text-on-surface placeholder:text-outline transition-all" onclick="console.log('ACT_SEARCH_RECORDS')" placeholder="Search tasks..." type="text"/>
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-2">
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors p-1.5 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors p-1.5 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors p-1.5 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">archive</span>
+</button>
+<div class="w-px h-6 bg-outline-variant mx-1 hidden sm:block"></div>
+<!-- Trailing Primary Action -->
+<button class="hidden sm:flex items-center gap-1 bg-primary text-on-primary font-label-md text-label-md px-3 h-8 rounded hover:bg-primary-container hover:text-on-primary-container transition-all" onclick="console.log('ACT_CREATE_RECORD')">
+<span class="material-symbols-outlined text-[16px]">add</span>
+                Create New
+            </button>
+</div>
+</nav>
+<div class="flex h-screen pt-[56px] overflow-hidden">
+<!-- SideNavBar (Shared Component Execution) -->
+<aside class="hidden md:flex flex-col h-full py-container_padding space-y-4 fixed left-0 top-[56px] w-sidebar_width bg-surface-container-low border-r border-outline-variant flat no shadows z-40 transition-colors">
+<!-- Header section -->
+<div class="px-4 mb-6 flex flex-col gap-3">
+<div class="flex items-center gap-3">
+<img alt="User Profile" class="w-10 h-10 rounded-full object-cover border border-outline-variant shadow-sm" data-alt="A minimalist, high-end professional headshot of a corporate user, flat white background, subtle soft studio lighting, sharp focus, corporate modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9NCgygFinh9bHH_03F1eCNKz48LdEJXmgdC7pgnWqYMwpZxEuGtBOK6QyzJRUEJzX8NNHQQZvaCobxUs03308bX-HZuxRWpf0YnSgiW5HFihAyEIEIShh1nePawvAgooozjSDs6aFX3hTOZrLPxJK_yZJtj3XIfkT6iYOeUX0T_MYCnKToWlM4GLbpKRPbA4oapbS6j_YuZmqmKpzmsx4e6dbp0QUP4dWS5ZbZO6hZIHhmgJreGLiW7QhxLex2Y8QXtFwq-FM5NKP"/>
+<div>
+<div class="font-label-md text-label-md text-on-surface font-bold">Task Utility</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">V2.4.0</div>
+</div>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-on-primary font-label-md text-label-md px-4 py-2 rounded shadow-sm hover:opacity-90 transition-opacity" onclick="console.log('ACT_CREATE_RECORD')">
+<span class="material-symbols-outlined text-[18px]">add_task</span>
+                    New Record
+                </button>
+</div>
+<!-- Primary Navigation -->
+<nav class="flex-1 px-2 space-y-1">
+<!-- ACTIVE TAB: Tasks -->
+<a class="flex items-center gap-3 px-2 py-2 rounded-lg bg-surface-container-highest text-primary font-bold border-l-2 border-primary pl-2 opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined text-[20px] fill">checklist</span>
+<span class="font-label-md text-label-md">Tasks</span>
+</a>
+<!-- INACTIVE TABS -->
+<a class="flex items-center gap-3 px-2 py-2 rounded-lg text-on-surface-variant pl-2 hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">leaderboard</span>
+<span class="font-label-md text-label-md">Metrics</span>
+</a>
+<a class="flex items-center gap-3 px-2 py-2 rounded-lg text-on-surface-variant pl-2 hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span class="font-label-md text-label-md">Archive</span>
+</a>
+</nav>
+<!-- Footer Tabs -->
+<div class="px-2 space-y-1 mt-auto pb-4 border-t border-outline-variant pt-4">
+<a class="flex items-center gap-3 px-2 py-2 rounded-lg text-on-surface-variant pl-2 hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">delete_sweep</span>
+<span class="font-label-md text-label-md">Clear Cache</span>
+</a>
+<a class="flex items-center gap-3 px-2 py-2 rounded-lg text-on-surface-variant pl-2 hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">download</span>
+<span class="font-label-md text-label-md">Export JSON</span>
+</a>
+<a class="flex items-center gap-3 px-2 py-2 rounded-lg text-on-surface-variant pl-2 hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-sidebar_width bg-surface overflow-y-auto w-full flex flex-col p-container_padding space-y-6">
+<!-- Toolbar & Metrics Context -->
+<div class="flex flex-col lg:flex-row gap-4 justify-between items-start lg:items-center">
+<!-- Page Title -->
+<div>
+<h1 class="font-headline-sm text-headline-sm text-on-surface mb-1">Short Operations</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Manage and monitor high-velocity task flows.</p>
+</div>
+<!-- Quick Actions & Filters -->
+<div class="flex flex-wrap items-center gap-3">
+<div class="flex items-center bg-surface-container-low rounded p-1 border border-outline-variant">
+<button class="px-3 py-1 rounded bg-surface-container-lowest text-primary shadow-[0_2px_4px_rgba(0,0,0,0.04)] font-label-sm text-label-sm font-bold">All</button>
+<button class="px-3 py-1 rounded text-on-surface-variant hover:bg-surface-container-highest font-label-sm text-label-sm transition-colors">Active</button>
+<button class="px-3 py-1 rounded text-on-surface-variant hover:bg-surface-container-highest font-label-sm text-label-sm transition-colors">Done</button>
+</div>
+<button class="flex items-center gap-1 font-label-md text-label-md text-secondary hover:bg-surface-container-highest px-3 h-8 rounded transition-colors" onclick="console.log('ACT_RETRY_LOAD')">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+                        Retry
+                    </button>
+<!-- Mobile specific primary action, since top nav hides it on small screens -->
+<button class="sm:hidden flex items-center gap-1 bg-primary text-on-primary font-label-md text-label-md px-3 h-8 rounded shadow-sm" onclick="console.log('ACT_CREATE_RECORD')">
+<span class="material-symbols-outlined text-[16px]">add</span>
+                        New
+                    </button>
+</div>
+</div>
+<!-- Bento Layout for Operations -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter flex-1 items-start content-start">
+<!-- Summary Metrics Bar (Bento top row) -->
+<div class="col-span-1 lg:col-span-12 grid grid-cols-2 md:grid-cols-4 gap-gutter mb-2">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3 flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Total Items</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">2,408</div>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">functions</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3 flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.02)] border-l-2 border-l-primary">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Active Queue</div>
+<div class="font-headline-sm text-headline-sm text-primary">142</div>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3 flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Completed</div>
+<div class="font-headline-sm text-headline-sm text-secondary">2,150</div>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3 flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Archived</div>
+<div class="font-headline-sm text-headline-sm text-outline">116</div>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+</div>
+</div>
+</div>
+<!-- Main Active Task Grid (Dense) -->
+<div class="col-span-1 lg:col-span-8 bg-surface-container-low border border-outline-variant rounded-lg p-4 min-h-[400px]">
+<div class="flex items-center justify-between mb-4 pb-2 border-b border-outline-variant">
+<h2 class="font-label-md text-label-md text-on-surface font-bold flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary block"></span>
+                            Active Operations
+                        </h2>
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded">High Velocity</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-chip_gap">
+<!-- Task Chip: Active -->
+<div class="h-[32px] bg-surface-container-lowest border border-primary text-on-surface font-body-sm text-body-sm rounded flex items-center justify-between px-2 w-full hover:shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition-shadow group">
+<div class="flex items-center gap-2 truncate">
+<span class="material-symbols-outlined text-[16px] text-primary">play_arrow</span>
+<span class="truncate">OP-4821: Re-index</span>
+</div>
+<button class="text-outline-variant hover:text-primary transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100" onclick="console.log('ACT_SELECT_RECORD')">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+<!-- Task Chip: Active -->
+<div class="h-[32px] bg-surface-container-lowest border border-primary text-on-surface font-body-sm text-body-sm rounded flex items-center justify-between px-2 w-full hover:shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition-shadow group">
+<div class="flex items-center gap-2 truncate">
+<span class="material-symbols-outlined text-[16px] text-primary">play_arrow</span>
+<span class="truncate">OP-4822: Sync DB</span>
+</div>
+<button class="text-outline-variant hover:text-primary transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100" onclick="console.log('ACT_SELECT_RECORD')">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+<!-- Task Chip: Active -->
+<div class="h-[32px] bg-surface-container-lowest border border-primary text-on-surface font-body-sm text-body-sm rounded flex items-center justify-between px-2 w-full hover:shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition-shadow group">
+<div class="flex items-center gap-2 truncate">
+<span class="material-symbols-outlined text-[16px] text-primary">play_arrow</span>
+<span class="truncate">OP-4823: Flush Cache</span>
+</div>
+<button class="text-outline-variant hover:text-primary transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100" onclick="console.log('ACT_SELECT_RECORD')">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+<!-- Task Chip: Active -->
+<div class="h-[32px] bg-surface-container-lowest border border-primary text-on-surface font-body-sm text-body-sm rounded flex items-center justify-between px-2 w-full hover:shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition-shadow group">
+<div class="flex items-center gap-2 truncate">
+<span class="material-symbols-outlined text-[16px] text-primary">play_arrow</span>
+<span class="truncate">OP-4824: Process Queue</span>
+</div>
+<button class="text-outline-variant hover:text-primary transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100" onclick="console.log('ACT_SELECT_RECORD')">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+<!-- Task Chip: Active -->
+<div class="h-[32px] bg-surface-container-lowest border border-primary text-on-surface font-body-sm text-body-sm rounded flex items-center justify-between px-2 w-full hover:shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition-shadow group">
+<div class="flex items-center gap-2 truncate">
+<span class="material-symbols-outlined text-[16px] text-primary">play_arrow</span>
+<span class="truncate">OP-4825: Validate Auth</span>
+</div>
+<button class="text-outline-variant hover:text-primary transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100" onclick="console.log('ACT_SELECT_RECORD')">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Secondary Track (Done & Archived) -->
+<div class="col-span-1 lg:col-span-4 flex flex-col gap-gutter h-full">
+<!-- Done Box -->
+<div class="bg-surface-bright border border-outline-variant rounded-lg p-4 flex-1">
+<div class="flex items-center justify-between mb-3">
+<h3 class="font-label-md text-label-md text-on-surface-variant font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">done_all</span>
+                                Recently Completed
+                            </h3>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Task Chip: Done -->
+<div class="h-[32px] bg-surface-variant border border-outline-variant text-on-surface opacity-60 font-body-sm text-body-sm rounded flex items-center justify-between px-2 w-full group">
+<div class="flex items-center gap-2 truncate line-through">
+<span class="material-symbols-outlined text-[16px]">check</span>
+<span class="truncate">OP-4818: Compile Assets</span>
+</div>
+<button class="text-secondary hover:text-on-surface transition-colors" onclick="console.log('ACT_SELECT_RECORD')">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+</div>
+<!-- Task Chip: Done -->
+<div class="h-[32px] bg-surface-variant border border-outline-variant text-on-surface opacity-60 font-body-sm text-body-sm rounded flex items-center justify-between px-2 w-full group">
+<div class="flex items-center gap-2 truncate line-through">
+<span class="material-symbols-outlined text-[16px]">check</span>
+<span class="truncate">OP-4819: Deploy Staging</span>
+</div>
+<button class="text-secondary hover:text-on-surface transition-colors" onclick="console.log('ACT_SELECT_RECORD')">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+</div>
+<!-- Task Chip: Done -->
+<div class="h-[32px] bg-surface-variant border border-outline-variant text-on-surface opacity-60 font-body-sm text-body-sm rounded flex items-center justify-between px-2 w-full group">
+<div class="flex items-center gap-2 truncate line-through">
+<span class="material-symbols-outlined text-[16px]">check</span>
+<span class="truncate">OP-4820: Migrate Data</span>
+</div>
+<button class="text-secondary hover:text-on-surface transition-colors" onclick="console.log('ACT_SELECT_RECORD')">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Archive Box -->
+<div class="bg-surface-container-lowest border border-dashed border-outline-variant rounded-lg p-4 flex-1">
+<div class="flex items-center justify-between mb-3">
+<h3 class="font-label-md text-label-md text-secondary font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">archive</span>
+                                Archived Batch
+                            </h3>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Task Chip: Archive -->
+<div class="h-[32px] bg-transparent border border-dashed border-outline text-secondary font-body-sm text-body-sm rounded flex items-center justify-between px-2 w-full group">
+<div class="flex items-center gap-2 truncate">
+<span class="material-symbols-outlined text-[16px]">folder_zip</span>
+<span class="truncate">Batch-A12: Logs</span>
+</div>
+</div>
+<!-- Task Chip: Archive -->
+<div class="h-[32px] bg-transparent border border-dashed border-outline text-secondary font-body-sm text-body-sm rounded flex items-center justify-between px-2 w-full group">
+<div class="flex items-center gap-2 truncate">
+<span class="material-symbols-outlined text-[16px]">folder_zip</span>
+<span class="truncate">Batch-A11: Old Media</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

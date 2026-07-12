@@ -1,0 +1,46 @@
+[
+  {
+    "screenId": "9660e3e8a7484f6badc018801f61b1b8",
+    "title": "Short Editor - Compact One Page Task Chip Utility",
+    "htmlFile": "9660e3e8a7484f6badc018801f61b1b8.html",
+    "deviceType": "DESKTOP",
+    "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzgzMWZhODljYmU2MzQ3MTg5NmM2OTAyM2ZkYTRjZWE5EgsSBxCN19Wi9xcYAZIBJAoKcHJvamVjdF9pZBIWQhQxNjE5MjE2MjE4NjMxNTY0MDI2NA&filename=&opi=96797242",
+    "localHtml": "/Users/setrox/projects/compact-one-page-task-chip-utility-ac8cea43/stitch/9660e3e8a7484f6badc018801f61b1b8.html",
+    "surfaceIds": [
+      "SURF_SHORT_EDITOR"
+    ]
+  },
+  {
+    "screenId": "525c8ab2189541d9a5842c89f68b35e5",
+    "title": "Settings and Preferences - Compact One Page Task Chip Utility",
+    "htmlFile": "525c8ab2189541d9a5842c89f68b35e5.html",
+    "deviceType": "DESKTOP",
+    "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzc4MTYzZDY5ZTg0ZDRhY2VhNmE4NDFhNzkxOGE2N2EyEgsSBxCN19Wi9xcYAZIBJAoKcHJvamVjdF9pZBIWQhQxNjE5MjE2MjE4NjMxNTY0MDI2NA&filename=&opi=96797242",
+    "localHtml": "/Users/setrox/projects/compact-one-page-task-chip-utility-ac8cea43/stitch/525c8ab2189541d9a5842c89f68b35e5.html",
+    "surfaceIds": [
+      "SURF_SETTINGS_AND_PREFERENCES"
+    ]
+  },
+  {
+    "screenId": "713814ff7c794567b68030bed2e5718a",
+    "title": "Short Operations - Compact One Page Task Chip Utility",
+    "htmlFile": "713814ff7c794567b68030bed2e5718a.html",
+    "deviceType": "DESKTOP",
+    "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzE4ODk2M2U5YzZjMjQ0MDU4YmIzMDk3MzYwYmQ0NmEyEgsSBxCN19Wi9xcYAZIBJAoKcHJvamVjdF9pZBIWQhQxNjE5MjE2MjE4NjMxNTY0MDI2NA&filename=&opi=96797242",
+    "localHtml": "/Users/setrox/projects/compact-one-page-task-chip-utility-ac8cea43/stitch/713814ff7c794567b68030bed2e5718a.html",
+    "surfaceIds": [
+      "SURF_SHORT_OPERATIONS"
+    ]
+  },
+  {
+    "screenId": "88c33350448e45c89abfa6ad723bab08",
+    "title": "Empty and Error Recovery - Compact One Page Task Chip Utility",
+    "htmlFile": "88c33350448e45c89abfa6ad723bab08.html",
+    "deviceType": "DESKTOP",
+    "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzVkMjhlNGQwZDQ3NDQ3YjU5ZGM0MTE0OTdkYWFlOTI4EgsSBxCN19Wi9xcYAZIBJAoKcHJvamVjdF9pZBIWQhQxNjE5MjE2MjE4NjMxNTY0MDI2NA&filename=&opi=96797242",
+    "localHtml": "/Users/setrox/projects/compact-one-page-task-chip-utility-ac8cea43/stitch/88c33350448e45c89abfa6ad723bab08.html",
+    "surfaceIds": [
+      "SURF_EMPTY_AND_ERROR_RECOVERY"
+    ]
+  }
+]
