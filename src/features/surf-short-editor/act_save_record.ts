@@ -26,15 +26,12 @@ export function actSaveRecord(input: ActSaveRecordInput): void {
     recordError("Nothing to save: the editor draft is empty.");
     return;
   }
-  // The generated Short Editor form is uncontrolled and renders with
-  // `defaultValue`/no `value` binding, so user edits are not pushed back into
-  // React state. Retrieve the latest values directly from the DOM by element
-  // ID before persisting so the saved record reflects what the user actually
-  // typed instead of the initial draft payload. Fall back to the draft values
-  // when the inputs are not in the DOM (e.g. during unit tests that do not
-  // mount the editor). Mirrors the gemini-code-assist PR review fix on
-  // PRRT_kwDOTWLD1c6QNQs0 so the saved record always reflects the user's
-  // current input.
+  // The generated Short Editor form is uncontrolled: it renders inputs with
+  // `defaultValue` and no change handler, so React state never sees the user's
+  // edits. Read the latest values directly from the DOM (by element id)
+  // before persisting so the saved record reflects what the user actually
+  // typed — fixing the gemini-code-assist critical review on
+  // PRRT_kwDOTWLD1c6QNQs0.
   const hasDocument = typeof document !== "undefined";
   const titleInput = hasDocument
     ? (document.getElementById("task-title") as HTMLInputElement | null)
@@ -42,19 +39,15 @@ export function actSaveRecord(input: ActSaveRecordInput): void {
   const descTextarea = hasDocument
     ? (document.getElementById("task-desc") as HTMLTextAreaElement | null)
     : null;
-  const title = titleInput
-    ? titleInput.value.trim() || draftItem.title
-    : draftItem.title;
-  const description = descTextarea
-    ? descTextarea.value.trim() || ""
-    : draftItem.description ?? "";
+  const title = titleInput ? titleInput.value.trim() : draftItem.title;
+  const description = descTextarea ? descTextarea.value.trim() : draftItem.description;
   if (!title) {
     recordError("Task title is required.");
     return;
   }
-  const updatedDraft = { ...draftItem, title, description };
+  const updatedDraft: CompactOnePageTaskChipUtilityItem = { ...draftItem, title, description };
   const now = Date.now();
-  const existingIndex = currentItems.findIndex((item) => item.id === draftItem.id);
+  const existingIndex = currentItems.findIndex((item) => item.id === updatedDraft.id);
   let nextItems: CompactOnePageTaskChipUtilityItem[];
   if (existingIndex >= 0) {
     nextItems = currentItems.map((item, index) =>
