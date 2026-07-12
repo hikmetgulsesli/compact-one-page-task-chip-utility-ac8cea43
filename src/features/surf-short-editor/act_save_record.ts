@@ -31,16 +31,23 @@ export function actSaveRecord(input: ActSaveRecordInput): void {
   // React state. Retrieve the latest values directly from the DOM by element
   // ID before persisting so the saved record reflects what the user actually
   // typed instead of the initial draft payload. Fall back to the draft values
-  // when the inputs are not in the DOM (e.g. during tests without jsdom).
-  const titleInput = typeof document !== "undefined"
+  // when the inputs are not in the DOM (e.g. during unit tests that do not
+  // mount the editor). Mirrors the gemini-code-assist PR review fix on
+  // PRRT_kwDOTWLD1c6QNQs0 so the saved record always reflects the user's
+  // current input.
+  const hasDocument = typeof document !== "undefined";
+  const titleInput = hasDocument
     ? (document.getElementById("task-title") as HTMLInputElement | null)
     : null;
-  const descTextarea = typeof document !== "undefined"
+  const descTextarea = hasDocument
     ? (document.getElementById("task-desc") as HTMLTextAreaElement | null)
     : null;
-  const trimmedTitle = titleInput ? titleInput.value.trim() : "";
-  const title = trimmedTitle.length > 0 ? trimmedTitle : draftItem.title;
-  const description = descTextarea ? descTextarea.value : draftItem.description;
+  const title = titleInput
+    ? titleInput.value.trim() || draftItem.title
+    : draftItem.title;
+  const description = descTextarea
+    ? descTextarea.value.trim() || ""
+    : draftItem.description ?? "";
   if (!title) {
     recordError("Task title is required.");
     return;
