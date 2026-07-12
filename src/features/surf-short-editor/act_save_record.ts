@@ -26,17 +26,37 @@ export function actSaveRecord(input: ActSaveRecordInput): void {
     recordError("Nothing to save: the editor draft is empty.");
     return;
   }
+  // The generated Short Editor form is uncontrolled and renders with
+  // `defaultValue`/no `value` binding, so user edits are not pushed back into
+  // React state. Retrieve the latest values directly from the DOM by element
+  // ID before persisting so the saved record reflects what the user actually
+  // typed instead of the initial draft payload. Fall back to the draft values
+  // when the inputs are not in the DOM (e.g. during tests without jsdom).
+  const titleInput = typeof document !== "undefined"
+    ? (document.getElementById("task-title") as HTMLInputElement | null)
+    : null;
+  const descTextarea = typeof document !== "undefined"
+    ? (document.getElementById("task-desc") as HTMLTextAreaElement | null)
+    : null;
+  const trimmedTitle = titleInput ? titleInput.value.trim() : "";
+  const title = trimmedTitle.length > 0 ? trimmedTitle : draftItem.title;
+  const description = descTextarea ? descTextarea.value : draftItem.description;
+  if (!title) {
+    recordError("Task title is required.");
+    return;
+  }
+  const updatedDraft = { ...draftItem, title, description };
   const now = Date.now();
   const existingIndex = currentItems.findIndex((item) => item.id === draftItem.id);
   let nextItems: CompactOnePageTaskChipUtilityItem[];
   if (existingIndex >= 0) {
     nextItems = currentItems.map((item, index) =>
-      index === existingIndex ? { ...draftItem, updatedAt: now } : item,
+      index === existingIndex ? { ...updatedDraft, updatedAt: now } : item,
     );
   } else {
     nextItems = [
       ...currentItems,
-      { ...draftItem, createdAt: draftItem.createdAt || now, updatedAt: now },
+      { ...updatedDraft, createdAt: draftItem.createdAt || now, updatedAt: now },
     ];
   }
   try {

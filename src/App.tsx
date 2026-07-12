@@ -93,7 +93,7 @@ function AppShellViewport() {
     (item: CompactOnePageTaskChipUtilityItem) => {
       actSelectRecord({ item, setDraftItem, openEditor, actions });
     },
-    [openEditor, actions],
+    [openEditor, actions, setDraftItem],
   );
 
   const handleSearch = useCallback(
@@ -150,7 +150,7 @@ function AppShellViewport() {
 
   const handleCloseLabel = useCallback(() => {
     setDraftItem((prev) => {
-      if (!prev || prev.labels.length === 0) return prev;
+      if (!prev || !prev.labels || prev.labels.length === 0) return prev;
       return { ...prev, labels: prev.labels.slice(0, -1), updatedAt: Date.now() };
     });
   }, []);
